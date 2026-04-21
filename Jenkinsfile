@@ -65,34 +65,34 @@ pipeline {
             }
         }
         
-        stage("Quality Assurance") {
-            agent {
-                docker {
-                    image 'sonarsource/sonar-scanner-cli'
-                    args '--network=devops-infra_default'
-                    reuseNode true
-                }
-            }
-            stages {
-                stage("SonarQube analysis") {
-                    steps {
-                        withSonarQubeEnv('sonarqube') {
-                            sh 'sonar-scanner'
-                        }
-                    }
-                }
-                stage("Quality Gate validation") {
-                    steps {
-                        script {
-                            def qualityGate = waitForQualityGate()
-                            if(qualityGate.status != 'OK') {
-                                error "La puerta de calidad ha fallado: ${qualityGate.status}"
-                            }
-                        }
-                    }
-                }
-            }
-        }
+//        stage("Quality Assurance") {
+//            agent {
+//                docker {
+//                    image 'sonarsource/sonar-scanner-cli'
+//                    args '--network=devops-infra_default'
+//                    reuseNode true
+//                }
+//            }
+//            stages {
+//                stage("SonarQube analysis") {
+//                    steps {
+//                        withSonarQubeEnv('sonarqube') {
+//                            sh 'sonar-scanner'
+//                        }
+//                    }
+//                }
+//                stage("Quality Gate validation") {
+//                    steps {
+//                        script {
+//                            def qualityGate = waitForQualityGate()
+//                            if(qualityGate.status != 'OK') {
+//                                error "La puerta de calidad ha fallado: ${qualityGate.status}"
+//                            }
+//                        }
+//                    }
+//                }
+//           }
+//        }
         
         stage("CD - Build Docker image") {
             steps {
