@@ -15,7 +15,7 @@ pipeline {
     environment {
         IMAGE_NAME = "curso-devops-lab3"
         // CAMBIA estos repos por tus usuarios
-        DH_REPO    = "gon.galdames/curso-devops-lab3"
+        DH_REPO    = "gongaldames/curso-devops-lab3"
         GHCR_REPO  = "ghcr.io/gon.galdames-ctrl/curso-devops-lab3"
         K8S_NAMESPACE  = "ggaldames"
         K8S_DEPLOYMENT = "curso-devops-deployment"
